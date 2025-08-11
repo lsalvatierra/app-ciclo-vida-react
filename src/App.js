@@ -1,23 +1,17 @@
 import logo from './logo.svg';
 import './App.css';
+import { useState } from 'react';
+import CicloDeVida from './components/CicloDeVida'
 
 function App() {
+  const [mostrar, setMostrar] = useState(true)
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <h1>Ejemplo de ciclo de vida Componente Clase</h1>
+      <button onClick={() => setMostrar(!mostrar)}>
+        {mostrar ? 'Desmontar' : 'Montar'} componente
+      </button>
+      {mostrar && <CicloDeVida></CicloDeVida> }
     </div>
   );
 }
